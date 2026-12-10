@@ -27,11 +27,6 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    scope.ServiceProvider.GetRequiredService<BazarDbContext>().Database.Migrate();
-}
-
 if (app.Environment.IsDevelopment())
 {
     app.UseMigrationsEndPoint();
